@@ -115,10 +115,17 @@ function renderMatricesList() {
         
         const title = document.createElement("div");
         title.className = "matrix-title";
-        title.innerHTML = `ID ${m.id}: ${getMatrixName(m.id)} <small style="color:#718096">(${rows}x${cols})</small>`;
-        
+        const label = m.nombre ? `${m.nombre} (${getMatrixName(m.id)})` : getMatrixName(m.id);
+        const titleText = document.createElement("span");
+        titleText.textContent = `ID ${m.id}: ${label} `;
+        const dimSmall = document.createElement("small");
+        dimSmall.style.color = "#718096";
+        dimSmall.textContent = `(${rows}x${cols})`;
+        title.appendChild(titleText);
+        title.appendChild(dimSmall);
+
         div.appendChild(title);
-        div.innerHTML += renderMatrixHTML(m.datos);
+        div.insertAdjacentHTML("beforeend", renderMatrixHTML(m.datos));
         
         list.appendChild(div);
     });

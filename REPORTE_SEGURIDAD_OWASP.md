@@ -118,7 +118,7 @@ Las herramientas automáticas (ZAP y Burp) realizan pruebas genéricas basadas e
       # ...
       det = 0
       for c in range(n):
-          det += ((-1)**c) * m[0][c] * determinante(_get_minor(m, 0, c))
+          det += ((-1) ** c) * m[0][c] * determinante(_get_minor(m, 0, c))
       return float(det)
   ```
 * **Impacto en Seguridad (DoS):**  
@@ -172,6 +172,7 @@ async def security_headers_middleware(request: Request, call_next):
     if "server" in response.headers:
         del response.headers["server"]
     return response
+
 
 # Restricción de CORS a orígenes controlados
 app.add_middleware(

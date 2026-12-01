@@ -61,18 +61,18 @@ puntos_piramide = []
 # Muestreo de las 4 caras laterales triangulares
 # Hacemos 65 niveles horizontales desde el ápice (y=8) hasta la base (y=-8)
 levels = 65
-for l in range(levels + 1):
-    t = l / levels  # 0 en el ápice, 1 en la base
+for nivel in range(levels + 1):
+    t = nivel / levels  # 0 en el ápice, 1 en la base
     y = 8.0 - t * 16.0
     half_w = 8.0 * t
     if half_w == 0:
         puntos_piramide.append([0.0, round(y, 4), 0.0])
         continue
-    
+
     # Perímetro en este nivel t: 4 lados
     # Cantidad de puntos por lado proporcional a t
     pts_per_side = max(1, int(t * 35))
-    
+
     # Lado 1: (-half_w, y, -half_w) a (half_w, y, -half_w)
     for s in range(pts_per_side):
         f = s / pts_per_side
