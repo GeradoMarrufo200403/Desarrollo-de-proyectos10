@@ -117,7 +117,7 @@ function renderMatricesList() {
         title.className = "matrix-title";
         const label = m.nombre ? `${m.nombre} (${getMatrixName(m.id)})` : getMatrixName(m.id);
         const titleText = document.createElement("span");
-        titleText.textContent = `ID ${m.id}: ${label} `;
+        titleText.innerHTML = `ID ${m.id}: ${label} `;
         const dimSmall = document.createElement("small");
         dimSmall.style.color = "#718096";
         dimSmall.textContent = `(${rows}x${cols})`;
