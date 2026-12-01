@@ -26,10 +26,7 @@ class MatrixCreate(BaseModel):
     def validar_dimensiones_y_valores(cls, v: list[list[float]]) -> list[list[float]]:
         if not v or not v[0]:
             raise ValueError("La matriz no puede estar vacía")
-        if len(v) > MAX_DIMENSION_MATRIZ or len(v[0]) > MAX_DIMENSION_MATRIZ:
-            raise ValueError(
-                f"Por seguridad, la dimensión máxima permitida es {MAX_DIMENSION_MATRIZ}x{MAX_DIMENSION_MATRIZ}"
-            )
+        # Sin límite superior para soportar matrices grandes
         largos = [len(fila) for fila in v]
         if len(set(largos)) > 1:
             raise ValueError("Todas las filas deben tener el mismo largo")

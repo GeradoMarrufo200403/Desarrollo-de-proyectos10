@@ -113,10 +113,14 @@ def calcular_morph(t: float, resolucion: int = 50) -> list[list[float]]:
         u = i * paso
         for j in range(resolucion):
             v = j * paso
-            d = vertice_dona(u, v)
-            c = vertice_taza(u, v)
-            px = round((1.0 - t) * d[0] + t * c[0], 4)
-            py = round((1.0 - t) * d[1] + t * c[1], 4)
-            pz = round((1.0 - t) * d[2] + t * c[2], 4)
-            vertices.append([px, py, pz])
+            try:
+                d = vertice_dona(u, v)
+                c = vertice_taza(u, v)
+                px = round((1.0 - t) * d[0] + t * c[0], 4)
+                py = round((1.0 - t) * d[1] + t * c[1], 4)
+                pz = round((1.0 - t) * d[2] + t * c[2], 4)
+                vertices.append([px, py, pz])
+            except:
+                # Si un vértice falla, se omite para no detener el morph
+                pass
     return vertices
