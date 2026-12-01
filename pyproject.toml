@@ -1,16 +1,21 @@
 [tool.ruff]
-line-length = 100
-target-version = "py311"
+line-length = 120
+target-version = "py312"
 extend-exclude = ["venv", ".venv", "**/venv"]
 
 [tool.ruff.lint]
-select = ["E", "W", "F", "B", "S", "C90"]
+# E/F: errores básicos · B: bugs comunes · S: seguridad (Bandit) · C90: complejidad · UP: sintaxis moderna
+select = ["E", "F", "B", "S", "C90", "UP"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
 
 [tool.ruff.lint.per-file-ignores]
-"test_e2e/*" = ["S101"]
+# En pruebas, assert es lo correcto
+"test_e2e/**" = ["S101"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Query", "fastapi.Depends", "fastapi.Body"]
 
 [tool.pytest.ini_options]
 testpaths = ["test_e2e"]

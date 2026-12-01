@@ -140,8 +140,7 @@ Se revisó cada prueba nueva en `tests_unitarias/test_morph.py` (40 casos) y `te
   ```python
   def test_t0_es_exactamente_la_dona():
       puntos = services.morph(0, 20)
-      esperado = [services.punto_dona(i * 2 * math.pi / 20, j * 2 * math.pi / 20)
-                  for i in range(20) for j in range(20)]
+      esperado = [services.punto_dona(i * 2 * math.pi / 20, j * 2 * math.pi / 20) for i in range(20) for j in range(20)]
       assert plano(puntos) == pytest.approx(plano(esperado), abs=1e-5)
   ```
   Esta prueba **repite la implementación**: no comprueba la ecuación paramétrica del toro $D(u,v) = ((R+r\cos v)\cos u, (R+r\cos v)\sin u, r\sin v)$, sino que llama a la misma función `services.punto_dona` que usa `services.morph` por dentro.

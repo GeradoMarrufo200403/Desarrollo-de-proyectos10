@@ -2,6 +2,12 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.ruff_cache/
 .venv/
 venv/
 .env
+test-results/
+reports/
+resumen.json
+guia_cicd_conversor*.html
+documentos_referencia_actividades/*.html

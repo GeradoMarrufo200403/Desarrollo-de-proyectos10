@@ -1,0 +1,22 @@
+# Configuración de gitleaks: reglas por defecto + una regla propia del proyecto.
+title = "Calculadora de Matrices y Modelador 3D"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignorar reportes exportados y documentos de referencia de la materia"
+paths = [
+  '''^2026-10-20-ZAP-Report-.*''',
+  '''^ZAP\.session.*''',
+  '''^documentos_referencia_actividades/.*''',
+  '''^REPORTE_.*\.md$''',
+  '''^REVIEW_ACT12\.md$''',
+]
+
+# Regla propia: las API keys de la calculadora tienen el formato cm_live_ + 32 caracteres.
+[[rules]]
+id = "calculadora-api-key"
+description = "API key de la Calculadora de Matrices"
+regex = '''cm_live_[0-9a-zA-Z]{32}'''
+keywords = ["cm_live_"]

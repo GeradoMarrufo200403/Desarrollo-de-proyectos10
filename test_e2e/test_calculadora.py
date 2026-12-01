@@ -1,4 +1,4 @@
-﻿from playwright.sync_api import Page, expect
+from playwright.sync_api import Page, expect
 
 
 def test_flujo_completo_calculadora(page: Page, calculadora_url: str) -> None:
@@ -111,7 +111,7 @@ def test_validacion_dimensiones_incompatibles_suma(page: Page, calculadora_url: 
 
     # 3. Seleccionar la 2x2 y la 2x3 para sumar
     sum_m2 = page.locator("#sum-m2")
-    sum_m1.select_option(index=initial_count)      # Matriz 2x2
+    sum_m1.select_option(index=initial_count)  # Matriz 2x2
     sum_m2.select_option(index=initial_count + 1)  # Matriz 2x3
 
     page.get_by_role("button", name="Sumar").click()
@@ -120,3 +120,15 @@ def test_validacion_dimensiones_incompatibles_suma(page: Page, calculadora_url: 
     sum_result = page.locator("#sum-result")
     expect(sum_result).to_be_visible()
     expect(sum_result).to_contain_text("Error: Dimensiones incompatibles")
+
+
+def test_regresion_xss_capa_frontend_nombre_matriz(page: Page, calculadora_url: str) -> None:
+    """Verifica que el frontend muestre nombres de matriz como texto (textContent) y no como HTML."""
+    etiqueta = '<img src=x id="xss-calc-test">'
+    falsa = [{"id": 99, "nombre": etiqueta, "datos": [[1, 0], [0, 1]]}]
+    page.route("**/matrices", lambda ruta: ruta.fulfill(json=falsa))
+    page.goto(calculadora_url)
+
+    titulo = page.locator(".matrix-title").first
+    expect(titulo).to_contain_text(etiqueta)
+    expect(page.locator("#xss-calc-test")).to_have_count(0)
